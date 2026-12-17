@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EngineUnitIntake } from './EngineUnitIntake.js';
+import type { Isic2811SchemeEntry } from './Isic2811SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NdtScreening {
+export namespace Isic2811Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isScreeningPassed'
-    | 'maxDefectDepthMm'
-    | 'screeningMethod'
-    | 'screeningTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly unit: $SingleLinkAccessor<EngineUnitIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2811SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace NdtScreening {
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
-     */
-    readonly defectCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace NdtScreening {
     /**
      *   property status: active
      *
-     *   display name: 'IsScreeningPassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isScreeningPassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxDefectDepthMm'
+     *   display name: 'ReceiptId'
      */
-    readonly maxDefectDepthMm: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningMethod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screeningMethod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly screeningTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace NdtScreening {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NdtScreening, NdtScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2811Receipt, Isic2811Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NdtScreening.Props = keyof NdtScreening.Props,
-  > = $Osdk.Instance<NdtScreening, OPTIONS, K>;
+    K extends keyof Isic2811Receipt.Props = keyof Isic2811Receipt.Props,
+  > = $Osdk.Instance<Isic2811Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NdtScreening.Props = keyof NdtScreening.Props,
+    K extends keyof Isic2811Receipt.Props = keyof Isic2811Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NdtScreening extends $ObjectTypeDefinition {
+export interface Isic2811Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NdtScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2811Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NdtScreening.ObjectSet;
-    props: NdtScreening.Props;
-    linksType: NdtScreening.Links;
-    strictProps: NdtScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'NdtScreening';
-    description: 'Non-destructive testing record capturing defect screening results for a fabricated engine unit.';
-    displayName: 'NDT Screening';
+    objectSet: Isic2811Receipt.ObjectSet;
+    props: Isic2811Receipt.Props;
+    linksType: Isic2811Receipt.Links;
+    strictProps: Isic2811Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2811Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2811.';
+    displayName: 'ISIC-2811 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface NdtScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      unit: $ObjectMetadata.Link<EngineUnitIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2811SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface NdtScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface NdtScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsScreeningPassed'
+       *   display name: 'OntologyVerificationState'
        */
-      isScreeningPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxDefectDepthMm'
+       *   display name: 'ReceiptId'
        */
-      maxDefectDepthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningMethod'
+       *   display name: 'RepositoryAnchorId'
        */
-      screeningMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningTimestamp'
+       *   display name: 'RootCid'
        */
-      screeningTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface NdtScreening extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.NdtScreening';
+    rid: 'ri.Isic2811Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NdtScreening = {
+export const Isic2811Receipt = {
   type: 'object',
-  apiName: 'NdtScreening',
+  apiName: 'Isic2811Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NdtScreening',
+    rid: 'ri.Isic2811Receipt',
   },
-} satisfies NdtScreening & { internalDoNotUseMetadata: { rid: string } } as NdtScreening;
+} satisfies Isic2811Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2811Receipt;

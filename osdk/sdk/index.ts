@@ -1,23 +1,16 @@
-export {
-  advanceFabricationPhase,
-  dispatchRobotBlock,
-  issueTypeEvidence,
-  performNdtScreening,
-  registerEngineUnit,
-  verifyTypeRules,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EngineUnitIntake,
-  FabricationPhase,
-  NdtScreening,
-  RobotBlockDispatch,
-  TypeEvidence,
-  TypeRuleVerification,
+  RepositoryAnchor,
+  Isic2811ConceptNode,
+  Isic2811CrosswalkEdge,
+  Isic2811Receipt,
+  Isic2811SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

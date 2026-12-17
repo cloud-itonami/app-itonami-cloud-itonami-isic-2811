@@ -1,6 +1,3 @@
-export { advanceFabricationPhase } from './actions/advanceFabricationPhase.js';
-export { dispatchRobotBlock } from './actions/dispatchRobotBlock.js';
-export { issueTypeEvidence } from './actions/issueTypeEvidence.js';
-export { performNdtScreening } from './actions/performNdtScreening.js';
-export { registerEngineUnit } from './actions/registerEngineUnit.js';
-export { verifyTypeRules } from './actions/verifyTypeRules.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
